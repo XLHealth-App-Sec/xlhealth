@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>New clinical note — {{ patient['first_name'] }} {{ patient['last_name'] }}</h1>
+<form method="post">
+  <label for="diagnosis">Diagnosis</label>
+  <input id="diagnosis" name="diagnosis">
+  <label for="medication">Medication</label>
+  <input id="medication" name="medication">
+  <label for="note_text">Note</label>
+  <textarea id="note_text" name="note_text" rows="4" required></textarea>
+  <button type="submit">Save note</button>
+</form>
+{% endblock %}

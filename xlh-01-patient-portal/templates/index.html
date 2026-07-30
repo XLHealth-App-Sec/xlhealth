@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome to the XLHealth Patient Portal</h1>
+<p>Manage your appointments, message your care team, and view your visit history.</p>
+
+<div class="card">
+  <h2>Find an appointment</h2>
+  <p>Confirm an upcoming visit by last name — no account required.</p>
+  <form action="{{ url_for('appointment_search') }}" method="get">
+    <label for="last_name">Last name</label>
+    <input id="last_name" name="last_name" type="text" placeholder="e.g. Chen">
+    <button type="submit">Search</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Appointment detail</h1>
+<div class="card">
+  <p><strong>Patient:</strong> {{ appt['first_name'] }} {{ appt['last_name'] }}</p>
+  <p><strong>Date:</strong> {{ appt['appointment_date'] }}</p>
+  <p><strong>Provider:</strong> {{ appt['provider_name'] }} ({{ appt['specialty'] }})</p>
+  <p><strong>Reason:</strong> {{ appt['reason'] }}</p>
+  <p><strong>Status:</strong> {{ appt['status'] }}</p>
+  {% if appt['clinical_note'] %}
+  <p><strong>Visit notes:</strong> {{ appt['clinical_note'] }}</p>
+  {% endif %}
+</div>
+<p><a href="{{ url_for('dashboard') }}">Back to dashboard</a></p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Edit {{ employee['full_name'] }}</h1>
+<form method="post">
+  <label for="full_name">Full name</label>
+  <input id="full_name" name="full_name" value="{{ employee['full_name'] }}" required>
+  <label for="department">Department</label>
+  <input id="department" name="department" value="{{ employee['department'] }}" required>
+  <label for="job_title">Job title</label>
+  <input id="job_title" name="job_title" value="{{ employee['job_title'] }}" required>
+  <label for="salary">Salary</label>
+  <input id="salary" name="salary" type="number" step="0.01" value="{{ employee['salary'] }}" required>
+  <button type="submit">Save changes</button>
+</form>
+{% endblock %}

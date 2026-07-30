@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create your account</h1>
+<form method="post">
+  <label for="first_name">First name</label>
+  <input id="first_name" name="first_name" required>
+  <label for="last_name">Last name</label>
+  <input id="last_name" name="last_name" required>
+  <label for="dob">Date of birth</label>
+  <input id="dob" name="dob" type="date" required>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required>
+  <label for="phone">Phone</label>
+  <input id="phone" name="phone" required>
+  <label for="insurance_id">Insurance ID</label>
+  <input id="insurance_id" name="insurance_id" required>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" required>
+  <button type="submit">Create account</button>
+</form>
+{% endblock %}

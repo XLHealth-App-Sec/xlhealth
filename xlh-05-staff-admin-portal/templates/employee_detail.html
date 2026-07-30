@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ employee['full_name'] }}</h1>
+<div class="card">
+  <p><strong>Department:</strong> {{ employee['department'] }}</p>
+  <p><strong>Title:</strong> {{ employee['job_title'] }}</p>
+  <p><strong>SSN:</strong> {{ employee['ssn'] }}</p>
+  <p><strong>Salary:</strong> ${{ '%.2f'|format(employee['salary']) }}</p>
+  <p><strong>Active:</strong> {{ 'Yes' if employee['is_active'] else 'No' }}</p>
+</div>
+<div class="actions">
+  <a class="btn" href="{{ url_for('employee_edit', employee_id=employee['id']) }}">Edit</a>
+  <a class="btn" href="{{ url_for('employee_reset_password', employee_id=employee['id']) }}">Reset password</a>
+  <a class="btn" href="{{ url_for('employee_deactivate', employee_id=employee['id']) }}">Deactivate</a>
+</div>
+{% endblock %}

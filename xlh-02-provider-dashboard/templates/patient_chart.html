@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ patient['first_name'] }} {{ patient['last_name'] }}</h1>
+<div class="card">
+  <p><strong>MRN:</strong> {{ patient['mrn'] }}</p>
+  <p><strong>DOB:</strong> {{ patient['dob'] }}</p>
+  <p><strong>Phone:</strong> {{ patient['phone'] }}</p>
+  <p><strong>Allergies:</strong> {{ patient['allergies'] or 'None recorded' }}</p>
+</div>
+
+<div class="card">
+  <h2>Clinical notes</h2>
+  {% if session.get('role') == 'clinician' %}
+    <a href="{{ url_for('new_note', patient_id=patient['id']) }}">+ Add note</a>
+  {% endif %}
+  <table>
+    <tr><th>Date</th><th>Author</th><th>Diagnosis</th><th>Medication</th><th>Note</th></tr>
+    {% for n in notes %}
+    <tr>
+      <td>{{ n['created_at'] }}</td>
+      <td>{{ n['author_name'] }}</td>
+      <td>{{ n['diagnosis'] or '-' }}</td>
+      <td>{{ n['medication'] or '-' }}</td>
+      <td>{{ n['note_text'] }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No notes on file.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

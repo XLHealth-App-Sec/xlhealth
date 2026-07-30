@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome, {{ patient['first_name'] }}</h1>
+
+<div class="card">
+  <h2>Your appointments</h2>
+  <table>
+    <tr><th>Date</th><th>Provider</th><th>Reason</th><th>Status</th><th></th></tr>
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a['appointment_date'] }}</td>
+      <td>{{ a['provider_name'] }} ({{ a['specialty'] }})</td>
+      <td>{{ a['reason'] }}</td>
+      <td>{{ a['status'] }}</td>
+      <td><a href="{{ url_for('appointment_detail', appt_id=a['id']) }}">View</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No appointments on file.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h2>Your messages</h2>
+  <table>
+    <tr><th>Subject</th><th>Date</th></tr>
+    {% for m in messages %}
+    <tr><td>{{ m['subject'] }}</td><td>{{ m['created_at'] }}</td></tr>
+    {% else %}
+    <tr><td colspan="2">No messages yet.</td></tr>
+    {% endfor %}
+  </table>
+  <a href="{{ url_for('new_message') }}">Send a new message</a>
+</div>
+{% endblock %}

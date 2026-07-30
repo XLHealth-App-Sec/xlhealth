@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Find an appointment</h1>
+<form method="get">
+  <label for="last_name">Last name</label>
+  <input id="last_name" name="last_name" value="{{ last_name }}">
+  <button type="submit">Search</button>
+</form>
+
+{% if last_name %}
+<div class="card">
+  <h2>Results for "{{ last_name }}"</h2>
+  <table>
+    <tr><th>Patient</th><th>Date</th><th>Provider</th><th>Reason</th><th>Status</th></tr>
+    {% for r in results %}
+    <tr>
+      <td>{{ r['first_name'] }} {{ r['last_name'] }}</td>
+      <td>{{ r['appointment_date'] }}</td>
+      <td>{{ r['provider_name'] }}</td>
+      <td>{{ r['reason'] }}</td>
+      <td>{{ r['status'] }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No matching appointments found.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# SQLite databases (regenerated automatically on first run via schema.sql + seed.py)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# OS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
