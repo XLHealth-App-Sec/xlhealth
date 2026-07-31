@@ -11,7 +11,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-The app runs at http://localhost:5002. On first run it automatically creates `xlh02.db` from `schema.sql` and populates it with synthetic seed data (see `seed.py`).
+The app runs at http://localhost:5002. On first run it automatically creates `data/xlh02.db` from `schema.sql` and populates it with synthetic seed data (see `seed.py`).
 
 Seeded staff accounts (all use password `ClinicStaff!2024`):
 
@@ -22,4 +22,8 @@ Seeded staff accounts (all use password `ClinicStaff!2024`):
 | n.johnson | nurse |
 | fd.osei | front_desk |
 
-To reset to a clean seeded state, delete `xlh02.db` and restart the app.
+To reset to a clean seeded state, delete `data/xlh02.db` and restart the app.
+
+## Run with Docker
+
+From the repo root: `docker compose up --build provider-dashboard` (or `docker compose up --build` to run all five apps at once — see the root `README.md`). The `data/` directory is a Docker volume, so seeded data persists across container restarts.

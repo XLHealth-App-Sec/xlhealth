@@ -1,0 +1,52 @@
+services:
+  patient-portal:
+    build: ./xlh-01-patient-portal
+    container_name: xlh-01-patient-portal
+    ports:
+      - "5001:5001"
+    volumes:
+      - patient_portal_data:/app/data
+    restart: unless-stopped
+
+  provider-dashboard:
+    build: ./xlh-02-provider-dashboard
+    container_name: xlh-02-provider-dashboard
+    ports:
+      - "5002:5002"
+    volumes:
+      - provider_dashboard_data:/app/data
+    restart: unless-stopped
+
+  scheduling-api:
+    build: ./xlh-03-scheduling-api
+    container_name: xlh-03-scheduling-api
+    ports:
+      - "5003:5003"
+    volumes:
+      - scheduling_api_data:/app/data
+    restart: unless-stopped
+
+  billing-service:
+    build: ./xlh-04-billing-service
+    container_name: xlh-04-billing-service
+    ports:
+      - "5004:5004"
+    volumes:
+      - billing_service_data:/app/data
+    restart: unless-stopped
+
+  staff-admin-portal:
+    build: ./xlh-05-staff-admin-portal
+    container_name: xlh-05-staff-admin-portal
+    ports:
+      - "5005:5005"
+    volumes:
+      - staff_admin_portal_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  patient_portal_data:
+  provider_dashboard_data:
+  scheduling_api_data:
+  billing_service_data:
+  staff_admin_portal_data:

@@ -11,8 +11,12 @@ pip install -r requirements.txt
 python app.py
 ```
 
-The app runs at http://localhost:5005. On first run it automatically creates `xlh05.db` from `schema.sql` and populates it with synthetic seed data (see `seed.py`).
+The app runs at http://localhost:5005. On first run it automatically creates `data/xlh05.db` from `schema.sql` and populates it with synthetic seed data (see `seed.py`).
 
 Seeded employee accounts all use the password `StaffPortal!2024` (see `seed.py` for usernames), plus one additional built-in account carried over from the portal's original setup.
 
-To reset to a clean seeded state, delete `xlh05.db` and restart the app.
+To reset to a clean seeded state, delete `data/xlh05.db` and restart the app.
+
+## Run with Docker
+
+From the repo root: `docker compose up --build staff-admin-portal` (or `docker compose up --build` to run all five apps at once — see the root `README.md`). The `data/` directory is a Docker volume, so seeded data persists across container restarts.

@@ -35,6 +35,28 @@ XLHealth systems run across three environments:
 
 Each system lives in its own top-level directory (`xlh-0X-*`), is independently runnable, and is backed by its own SQLite database seeded with synthetic data. See each app's own `README.md` for setup and run instructions.
 
+## Running everything with Docker
+
+The fastest way to get all five systems up at once:
+
+```bash
+docker compose up --build
+```
+
+This builds and starts all five apps, each on its own port, each auto-seeding its own SQLite database into a Docker volume on first start (data persists across restarts; delete the volume to reset to a clean seeded state):
+
+| System | URL |
+|---|---|
+| XLH-01 — Patient Portal | http://localhost:5001 |
+| XLH-02 — Provider Dashboard | http://localhost:5002 |
+| XLH-03 — Scheduling API | http://localhost:5003 |
+| XLH-04 — Billing & Claims Service | http://localhost:5004 |
+| XLH-05 — Staff Admin Portal | http://localhost:5005 |
+
+Stop everything with `docker compose down` (add `-v` to also wipe the seeded data volumes and start fresh next time). Each service is also reachable from the others over the compose network by its service name (`patient-portal`, `provider-dashboard`, `scheduling-api`, `billing-service`, `staff-admin-portal`) — useful context for anything involving server-side requests between systems.
+
+Prefer running a single app without Docker? Each app's own `README.md` has plain `python app.py` instructions too.
+
 ## Further reading
 
 - [`docs/asset-inventory.md`](docs/asset-inventory.md) — full asset inventory across all five systems

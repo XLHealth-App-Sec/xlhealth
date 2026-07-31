@@ -11,7 +11,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-The API runs at http://localhost:5003. On first run it automatically creates `xlh03.db` from `schema.sql` and populates it with synthetic seed data (see `seed.py`).
+The API runs at http://localhost:5003. On first run it automatically creates `data/xlh03.db` from `schema.sql` and populates it with synthetic seed data (see `seed.py`).
 
 ## Auth
 
@@ -39,4 +39,8 @@ Seeded demo tokens are `tok-1000` through `tok-1009` (10 patients — see `seed.
 curl http://localhost:5003/api/appointments -H "Authorization: Bearer tok-1000"
 ```
 
-To reset to a clean seeded state, delete `xlh03.db` and restart the app.
+To reset to a clean seeded state, delete `data/xlh03.db` and restart the app.
+
+## Run with Docker
+
+From the repo root: `docker compose up --build scheduling-api` (or `docker compose up --build` to run all five apps at once — see the root `README.md`). The `data/` directory is a Docker volume, so seeded data persists across container restarts.

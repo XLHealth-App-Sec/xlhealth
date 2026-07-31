@@ -11,7 +11,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-The service runs at http://localhost:5004. On first run it automatically creates `xlh04.db` from `schema.sql` and populates it with synthetic seed data (see `seed.py`).
+The service runs at http://localhost:5004. On first run it automatically creates `data/xlh04.db` from `schema.sql` and populates it with synthetic seed data (see `seed.py`).
 
 ## Endpoints
 
@@ -32,4 +32,8 @@ curl -X POST http://localhost:5004/api/claims \
   -d '{"patient_name":"Test Patient","patient_ssn":"123-45-6789","insurance_id":"XLH-INS-999","payer_id":1,"procedure_code":"99213","amount":150.00}'
 ```
 
-To reset to a clean seeded state, delete `xlh04.db` and restart the app.
+To reset to a clean seeded state, delete `data/xlh04.db` and restart the app.
+
+## Run with Docker
+
+From the repo root: `docker compose up --build billing-service` (or `docker compose up --build` to run all five apps at once — see the root `README.md`). The `data/` directory is a Docker volume, so seeded data persists across container restarts.

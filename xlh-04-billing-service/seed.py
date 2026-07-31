@@ -7,7 +7,8 @@ import random
 import sqlite3
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "xlh04.db")
+DATA_DIR = os.path.join(BASE_DIR, "data")
+DB_PATH = os.path.join(DATA_DIR, "xlh04.db")
 SCHEMA_PATH = os.path.join(BASE_DIR, "schema.sql")
 
 PAYERS = [
@@ -25,6 +26,7 @@ PROCEDURE_CODES = ["99213", "99214", "90471", "93000", "80053", "71046"]
 
 def seed():
     random.seed(23)
+    os.makedirs(DATA_DIR, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     with open(SCHEMA_PATH) as f:
         conn.executescript(f.read())

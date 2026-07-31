@@ -10,7 +10,8 @@ from datetime import datetime, timedelta
 from werkzeug.security import generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "xlh02.db")
+DATA_DIR = os.path.join(BASE_DIR, "data")
+DB_PATH = os.path.join(DATA_DIR, "xlh02.db")
 SCHEMA_PATH = os.path.join(BASE_DIR, "schema.sql")
 
 FIRST_NAMES = ["Maria", "James", "Linda", "Robert", "Patricia", "Michael",
@@ -39,6 +40,7 @@ STAFF_SEED = [
 
 def seed():
     random.seed(7)
+    os.makedirs(DATA_DIR, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     with open(SCHEMA_PATH) as f:
         conn.executescript(f.read())

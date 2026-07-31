@@ -7,7 +7,8 @@ from flask import Flask, g, redirect, render_template, request, session, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "xlh01.db")
+DATA_DIR = os.path.join(BASE_DIR, "data")
+DB_PATH = os.path.join(DATA_DIR, "xlh01.db")
 
 app = Flask(__name__)
 app.secret_key = "xlhealth-dev-2021"
@@ -28,6 +29,7 @@ def close_db(exception=None):
 
 
 def ensure_db_initialized():
+    os.makedirs(DATA_DIR, exist_ok=True)
     if not os.path.exists(DB_PATH):
         import seed
         seed.seed()
@@ -235,4 +237,4 @@ with app.app_context():
 
 
 if __name__ == "__main__":
-    app.run(debug=False, port=5001)
+    app.run(host="0.0.0.0", debug=False, port=5001)
