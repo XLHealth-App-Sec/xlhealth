@@ -1,0 +1,1926 @@
+{
+  "version": "2.6.2",
+  "release_version": "v1",
+  "released_at": "",
+  "summary": {
+    "title": "xlhealth patient portal",
+    "owner": "Emmanuel",
+    "description": "Portal where patients view their appointments and personal information and message their care team.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "XLH-01 Level 1 DFD",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 106.25,
+              "y": 159.99999999999955
+            },
+            "size": {
+              "width": 180,
+              "height": 520
+            },
+            "attrs": {
+              "label": {
+                "text": "UNTRUSTED: \ninternet + patient's \nbrowser"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "76992153-7fc3-4c3b-b35f-dc63ba394b50",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "UNTRUSTED: \ninternet + patient's \nbrowser",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "ffb0e7cf-59e3-4e26-ad2f-a3ed0739b7d2",
+                "17174252-ba30-47e0-8787-aeeeeb31caae",
+                "5b1d0aa3-a560-476f-a1cd-ba7c09898f75"
+              ],
+              "containedElements": [
+                "988e184a-fdd6-4c15-abcb-70547e36c596",
+                "0f6afdbb-809a-453c-8f19-1d6b38342383",
+                "d6c34b26-4e32-4104-8ca1-ec0c03580553"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 379.99999999999807,
+              "y": 20.00000000000233
+            },
+            "size": {
+              "width": 670,
+              "height": 900
+            },
+            "attrs": {
+              "label": {
+                "text": "TRUSTED: XLH-01 Flask server"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "b0bffdae-c5cc-444d-9d09-99688c82471b",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TRUSTED: XLH-01 Flask server",
+              "description": "Flask app on port 5001: auth routes, patient views, public lookup, SQLite database and application logs.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "ffb0e7cf-59e3-4e26-ad2f-a3ed0739b7d2",
+                "17174252-ba30-47e0-8787-aeeeeb31caae",
+                "5b1d0aa3-a560-476f-a1cd-ba7c09898f75"
+              ],
+              "containedElements": [
+                "dc480bfd-9dc4-4b98-b482-63361c491ba2",
+                "c54f1d4b-2ce8-4267-b623-dc0399893bca",
+                "dcfede18-9c6d-4996-be0f-a28c97b835e8",
+                "9b4fb836-7131-407b-96da-2960dbb7551a",
+                "71910c32-effe-4202-a631-e7b2acaecac9"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 128.75,
+              "y": 580
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "anonymous visitor"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "51bfead6-5d80-4004-b4e3-2c1e5c970ddb"
+                },
+                {
+                  "group": "right",
+                  "id": "a5d3b301-7435-4f28-b5c1-3b44ee7cfa4d"
+                },
+                {
+                  "group": "bottom",
+                  "id": "9d0e810b-0ba3-455d-96f0-9c41e1a3f461"
+                },
+                {
+                  "group": "left",
+                  "id": "7215c8e9-8af9-4fdc-8df8-474107b8397d"
+                }
+              ]
+            },
+            "id": "988e184a-fdd6-4c15-abcb-70547e36c596",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "anonymous visitor",
+              "description": "Unauthenticated internet user with access to the public appointment search.\n\nS: N/A, no identity to spoof; impersonation paths are recorded on the Patient actor.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "providesAuthentication": false,
+              "threats": [
+                {
+                  "id": "fe401541-28c9-4a7f-be99-64fbd516fa7e",
+                  "title": "Anonymous appointment lookups are untraceable",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "/appointments/search needs no login and logs nothing beyond the web server's access line. If someone scrapes appointments by last name, or attacks the query, XLHealth can't tell who did it, what they saw, or which patients must be notified of the breach.\n",
+                  "mitigation": "Log each lookup (IP, user agent, query, number of results, timestamp) to the audit store. Alert on high volume from one source, and rate-limit the endpoint. The proper fix is removing anonymous access entirely; that goes on the Public look up process.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": "5.3"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "repudiation": 1
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 128.7499999999999,
+              "y": 230
+            },
+            "size": {
+              "width": 110,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "log in/register user"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "51bfead6-5d80-4004-b4e3-2c1e5c970ddb"
+                },
+                {
+                  "group": "right",
+                  "id": "a5d3b301-7435-4f28-b5c1-3b44ee7cfa4d"
+                },
+                {
+                  "group": "bottom",
+                  "id": "9d0e810b-0ba3-455d-96f0-9c41e1a3f461"
+                },
+                {
+                  "group": "left",
+                  "id": "7215c8e9-8af9-4fdc-8df8-474107b8397d"
+                }
+              ]
+            },
+            "id": "0f6afdbb-809a-453c-8f19-1d6b38342383",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "log in/register user",
+              "description": "Registered patient using a browser.\n\nAll paths to impersonating a patient are recorded here (forged cookie, reset token, brute force).",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "providesAuthentication": false,
+              "threats": [
+                {
+                  "id": "dd634ec4-4c6e-4f6b-b1e8-ff02b3d07134",
+                  "title": "Forged session cookie lets attacker act as any patient",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Spoofing",
+                  "description": "The Flask signing key is hardcoded in app.py. Anyone with the source can sign a session cookie containing another patient's patient_id and the app accepts it.",
+                  "mitigation": " Load a random 32-byte key from a secret manager via env var, rotate it, set Secure/HttpOnly/SameSite on the cookie.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": "9.1"
+                },
+                {
+                  "id": "d972f5b8-f38d-4eca-a2d4-e505bc8349ee",
+                  "title": "Predictable password-reset token allows account takeover",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Spoofing",
+                  "description": "make_reset_token() returns MD5 of the patient's email. An attacker who knows a patient's email requests a reset, computes the same token offline, and sets a new password. Tokens also never expire.",
+                  "mitigation": "Generate tokens with secrets.token_urlsafe(32), store only a hash, expire after 15 minutes, invalidate after one use and on login, and rate-limit reset requests.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": "9.1"
+                },
+                {
+                  "id": "9263199b-eee7-4857-b5ea-491b89057635",
+                  "title": "No rate limiting on login allows password guessing",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "/login allows unlimited attempts with no lockout, delay, CAPTCHA or MFA, and registration has no password policy. An attacker can brute-force one account, or spray common passwords like Password123! across many accounts.",
+                  "mitigation": "Rate-limit per IP and per account (e.g. Flask-Limiter), add growing delays, enforce a password policy that checks against breached-password lists, and offer MFA. Use a temporary lockout rather than a permanent one, so attackers can't lock real patients out.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": "7.4"
+                },
+                {
+                  "id": "499c8638-2f91-4a6d-88fe-993774b52324",
+                  "title": "Patient actions are not audit-logged, so they can be denied",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "The app records nothing about who logged in, reset a password, viewed an appointment or sent a message. A patient can deny sending a message or changing their password, and after any of the spoofing attacks above there's no trail to show what the attacker accessed. HIPAA's Security Rule requires audit controls for systems holding PHI (\u00a7164.312(b)).",
+                  "mitigation": "Emit a structured audit event for login (success and failure), password reset, record views and messages: patient ID, action, target record, timestamp, IP and result. Ship events off the app server to append-only storage (e.g. S3 Object Lock), and never log secrets or tokens.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": "4.3"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 3,
+                "repudiation": 1
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 130,
+              "y": 410
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Session cookie"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f723d654-473f-4891-94bc-101a84470571"
+                },
+                {
+                  "group": "right",
+                  "id": "83731af8-e914-44ee-8490-3d151610732c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "8ff3f8cf-8b72-4f2e-a134-ed0470906f35"
+                },
+                {
+                  "group": "left",
+                  "id": "5d4c712f-e0b6-4a89-9838-2ba787020392"
+                }
+              ]
+            },
+            "id": "d6c34b26-4e32-4104-8ca1-ec0c03580553",
+            "zIndex": 3,
+            "data": {
+              "type": "tm.Store",
+              "name": "Session cookie",
+              "description": "Flask-signed patient_id kept in the browser.\n\nR: N/A, the cookie records no actions. D: N/A.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "b62aaae2-4be0-4014-8454-48961c750d25",
+                  "title": "Session cookie can be modified and re-signed",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "The cookie holds patient_id, signed with the hardcoded key \"xlhealth-dev-2021\". Because the key is public, the signature doesn't protect anything: anyone can decode the cookie, change patient_id and sign it again.",
+                  "mitigation": "Use a random key from a secret manager, rotation, and server-side sessions so the cookie only carries an opaque ID.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": "9.1"
+                },
+                {
+                  "id": "6fd4f051-5498-46ad-bdb7-46c92d709089",
+                  "title": "Cookie is sent over unencrypted connections",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "SESSION_COOKIE_SECURE isn't set, and the app serves plain HTTP. Anyone on the same network (public Wi-Fi, a compromised router) can capture the cookie and take over the session, which never expires (see the Auth flow threat). Flask's cookie is signed, not encrypted, so its contents are also readable, though today it only holds the patient ID.",
+                  "mitigation": "Serve the app only over HTTPS with HSTS, set SESSION_COOKIE_SECURE=True, keep HttpOnly (Flask's default), and set SameSite=Lax.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": "6.4"
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "repudiation": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              },
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": true,
+              "storesCredentials": true,
+              "storesInventory": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "reset link",
+              "description": "the reset link get logged.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "reset link"
+            ],
+            "id": "b141c4ce-a45d-47c4-94ac-83c7e17c671a",
+            "source": {
+              "cell": "c54f1d4b-2ce8-4267-b623-dc0399893bca",
+              "port": "f723d654-473f-4891-94bc-101a84470571"
+            },
+            "target": {
+              "cell": "dc480bfd-9dc4-4b98-b482-63361c491ba2",
+              "port": "8ff3f8cf-8b72-4f2e-a134-ed0470906f35"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "browser stores cookie",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "Inside the user's browser; protected by the cookie flags recorded on the Session cookie store.",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "browser stores cookie"
+            ],
+            "id": "c7433b45-19ee-4ac8-b0bc-07d5e5e3f951",
+            "source": {
+              "cell": "0f6afdbb-809a-453c-8f19-1d6b38342383",
+              "port": "9d0e810b-0ba3-455d-96f0-9c41e1a3f461"
+            },
+            "target": {
+              "cell": "d6c34b26-4e32-4104-8ca1-ec0c03580553",
+              "port": "f723d654-473f-4891-94bc-101a84470571"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 2.5
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "credential and cookies",
+              "description": "the user sends credentials and the server returns a cookie.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "id": "1865a4f6-31b5-4dca-afb0-b9b71f6a4d7f",
+                  "title": "No TLS, so credentials, sessions and PHI travel in plaintext",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "The app serves plain HTTP (app.run(), no TLS and no HSTS). Anyone on the network path, such as public Wi-Fi or a compromised router, can read passwords at login, session cookies and every PHI page, and can modify responses, for example to inject a fake login form.",
+                  "mitigation": "Terminate TLS 1.2+ at a reverse proxy, redirect HTTP to HTTPS, send HSTS, and set the Secure cookie flag. HIPAA's transmission-security standard expects this for PHI.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 26,
+                  "score": "6.8"
+                },
+                {
+                  "id": "e2fead80-c734-44f8-89f0-ed0895c1bec0",
+                  "title": "Responses and form posts can be modified in transit (no TLS)",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Over plain HTTP, anyone on the network path can change what the patient sends or receives: alter a login or reset form's target, inject a fake login prompt or script into pages, or change submitted data.",
+                  "mitigation": "Same fix as the TLS disclosure threat: TLS 1.2+ at a reverse proxy, redirect HTTP to HTTPS, HSTS, Secure cookies.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 27,
+                  "score": "6.8"
+                }
+              ],
+              "trustBoundaryIds": [
+                "76992153-7fc3-4c3b-b35f-dc63ba394b50",
+                "b0bffdae-c5cc-444d-9d09-99688c82471b"
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "credential and cookies"
+            ],
+            "id": "ffb0e7cf-59e3-4e26-ad2f-a3ed0739b7d2",
+            "source": {
+              "cell": "0f6afdbb-809a-453c-8f19-1d6b38342383",
+              "port": "a5d3b301-7435-4f28-b5c1-3b44ee7cfa4d"
+            },
+            "target": {
+              "cell": "c54f1d4b-2ce8-4267-b623-dc0399893bca",
+              "port": "5d4c712f-e0b6-4a89-9838-2ba787020392"
+            },
+            "vertices": [
+              {
+                "x": 280,
+                "y": 265
+              },
+              {
+                "x": 320,
+                "y": 300
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 2.5
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "cookie + request",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "id": "342d19a2-880d-4cda-aafd-e88698685048",
+                  "title": "No TLS, so credentials, sessions and PHI travel in plaintext",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "The app serves plain HTTP (app.run(), no TLS and no HSTS). Anyone on the network path, such as public Wi-Fi or a compromised router, can read passwords at login, session cookies and every PHI page, and can modify responses, for example to inject a fake login form.",
+                  "mitigation": "Terminate TLS 1.2+ at a reverse proxy, redirect HTTP to HTTPS, send HSTS, and set the Secure cookie flag. HIPAA's transmission-security standard expects this for PHI.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 24,
+                  "score": "6.8"
+                }
+              ],
+              "trustBoundaryIds": [
+                "76992153-7fc3-4c3b-b35f-dc63ba394b50",
+                "b0bffdae-c5cc-444d-9d09-99688c82471b"
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "cookie + request"
+            ],
+            "id": "17174252-ba30-47e0-8787-aeeeeb31caae",
+            "source": {
+              "cell": "d6c34b26-4e32-4104-8ca1-ec0c03580553",
+              "port": "83731af8-e914-44ee-8490-3d151610732c"
+            },
+            "target": {
+              "cell": "dcfede18-9c6d-4996-be0f-a28c97b835e8",
+              "port": "5d4c712f-e0b6-4a89-9838-2ba787020392"
+            },
+            "vertices": [
+              {
+                "x": 320,
+                "y": 490
+              },
+              {
+                "x": 350,
+                "y": 510
+              },
+              {
+                "x": 370,
+                "y": 510
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 2.5
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "?last_name= (not logged in)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "id": "445e73a6-3492-417a-842a-98670852a122",
+                  "title": "Search terms in the URL leak into logs and history",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Surnames sent as GET query strings end up in browser history, proxy logs, access logs and the Referer header sent to other sites.",
+                  "mitigation": "Use POST for lookups (which goes with the redesign in Public look up I1), and redact query strings in logs.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 25,
+                  "score": "3.7"
+                }
+              ],
+              "trustBoundaryIds": [
+                "76992153-7fc3-4c3b-b35f-dc63ba394b50",
+                "b0bffdae-c5cc-444d-9d09-99688c82471b"
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "?last_name= (not logged in)"
+            ],
+            "id": "5b1d0aa3-a560-476f-a1cd-ba7c09898f75",
+            "source": {
+              "cell": "988e184a-fdd6-4c15-abcb-70547e36c596",
+              "port": "a5d3b301-7435-4f28-b5c1-3b44ee7cfa4d"
+            },
+            "target": {
+              "cell": "9b4fb836-7131-407b-96da-2960dbb7551a",
+              "port": "5d4c712f-e0b6-4a89-9838-2ba787020392"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "patients",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "patients"
+            ],
+            "id": "6ec3c377-9b63-4461-8527-83de351b9e44",
+            "source": {
+              "cell": "c54f1d4b-2ce8-4267-b623-dc0399893bca",
+              "port": "83731af8-e914-44ee-8490-3d151610732c"
+            },
+            "target": {
+              "cell": "71910c32-effe-4202-a631-e7b2acaecac9",
+              "port": "516d6700-79ec-45cd-8bae-bc9c7001c37e"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "appts + patients",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "appts + patients"
+            ],
+            "id": "686a5c3f-c08b-4b06-8259-7f350c9df916",
+            "source": {
+              "cell": "9b4fb836-7131-407b-96da-2960dbb7551a",
+              "port": "83731af8-e914-44ee-8490-3d151610732c"
+            },
+            "target": {
+              "cell": "71910c32-effe-4202-a631-e7b2acaecac9",
+              "port": "516d6700-79ec-45cd-8bae-bc9c7001c37e"
+            },
+            "vertices": [
+              {
+                "x": 670,
+                "y": 650
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "appts + messages",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "appts + messages"
+            ],
+            "id": "d9f18ff7-b49a-402b-94c8-07778a5956eb",
+            "source": {
+              "cell": "dcfede18-9c6d-4996-be0f-a28c97b835e8",
+              "port": "83731af8-e914-44ee-8490-3d151610732c"
+            },
+            "target": {
+              "cell": "71910c32-effe-4202-a631-e7b2acaecac9",
+              "port": "516d6700-79ec-45cd-8bae-bc9c7001c37e"
+            },
+            "vertices": [
+              {
+                "x": 610,
+                "y": 550
+              },
+              {
+                "x": 690,
+                "y": 520
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 410,
+              "y": 70
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "application logs"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f723d654-473f-4891-94bc-101a84470571"
+                },
+                {
+                  "group": "right",
+                  "id": "83731af8-e914-44ee-8490-3d151610732c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "8ff3f8cf-8b72-4f2e-a134-ed0470906f35"
+                },
+                {
+                  "group": "left",
+                  "id": "5d4c712f-e0b6-4a89-9838-2ba787020392"
+                }
+              ]
+            },
+            "id": "dc480bfd-9dc4-4b98-b482-63361c491ba2",
+            "zIndex": 11,
+            "data": {
+              "type": "tm.Store",
+              "name": "application logs",
+              "description": "Application and Werkzeug access logs (stdout).\n\nR: missing audit events recorded on the actors. D: log flooding is low risk; set rotation and size limits.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "6e59e27e-9ae7-4b20-8ce0-0478087498a9",
+                  "title": "Password-reset tokens and PHI are written to logs",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "forgot_password() logs the full reset link, email and token included (app.py line 205). Werkzeug's access log also records full URLs, so the token shows up again when the link is clicked, and searched surnames from /appointments/search?last_name= end up there too. Anyone who can read the logs (ops staff, a log aggregator, a backup, an attacker on the server) can reset any patient's password. Logs usually have weaker access control and longer retention than the database.",
+                  "mitigation": "Never log secrets or tokens. Send reset links through the email service only. Redact query strings and PII in the access-log format. Move sensitive values out of URLs (POST the token from the reset form instead of putting it in the query string). Restrict log access and set retention.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": "6.5"
+                },
+                {
+                  "id": "59d1943b-e740-445b-bd50-fa10cfbc78e8",
+                  "title": "Logs can be altered or deleted",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Logs go to stdout or local files on the app server. Someone who compromises the server can edit or delete entries to hide what they did, so the logs can't be trusted during an investigation.",
+                  "mitigation": "Ship logs off the host immediately to an append-only store (e.g. S3 Object Lock or a SIEM with immutability), hash-chain the entries, and alert when logging stops.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": "4.9"
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "repudiation": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              },
+              "isALog": true,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 420,
+              "y": 290
+            },
+            "size": {
+              "width": 170,
+              "height": 120
+            },
+            "attrs": {
+              "text": {
+                "text": "Auth flow"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f723d654-473f-4891-94bc-101a84470571"
+                },
+                {
+                  "group": "right",
+                  "id": "83731af8-e914-44ee-8490-3d151610732c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "8ff3f8cf-8b72-4f2e-a134-ed0470906f35"
+                },
+                {
+                  "group": "left",
+                  "id": "5d4c712f-e0b6-4a89-9838-2ba787020392"
+                }
+              ]
+            },
+            "id": "c54f1d4b-2ce8-4267-b623-dc0399893bca",
+            "zIndex": 12,
+            "data": {
+              "type": "tm.Process",
+              "name": "Auth flow",
+              "description": "/register /login /forgot-password /reset-password\n\nCovered elsewhere: S (reset token, brute force, forged cookie) on Patient actor; T (cookie tampering) on Session cookie; R (no audit trail) on Patient actor. E: N/A, the portal has a single role.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "7a61ebee-00a8-4070-b4ec-15a93c8241a1",
+                  "title": "Sessions never expire and can't be revoked",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "The session is a signed cookie with no server-side record. /logout only clears the browser's copy, so a stolen cookie (from a shared computer, XSS or a proxy log) keeps working indefinitely, even after logout or a password change.",
+                  "mitigation": "Use server-side sessions (Redis or the database) so logout and password changes can destroy them. Add an idle timeout (e.g. 15 minutes for PHI) and an absolute lifetime, and regenerate the session at login.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": "6.8"
+                },
+                {
+                  "id": "5c1b4142-75bb-4ed0-8ae4-60efb0dd24c5",
+                  "title": "Registration reveals which emails are patients",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "/register responds \"An account with that email already exists.\" Login and forgot-password give generic messages, but registration still confirms that someone is an XLHealth patient. That's sensitive in itself, and it gives attackers a target list for the reset and brute-force attacks.\n",
+                  "mitigation": "Use the same response either way (\"Check your email to continue\") and send the actual result by email. Rate-limit registration.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": "5.3"
+                },
+                {
+                  "id": "1112f252-da48-4e7e-9a99-cd0e9f330067",
+                  "title": "Login and reset floods exhaust the server",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Password hashing is deliberately slow and CPU-heavy. With no rate limit, a flood of /login or /register requests ties up the CPU and slows the portal for real patients.",
+                  "mitigation": "Same rate limits as the brute-force threat, plus request throttling at the reverse proxy or WAF and a cap on concurrent hashing work.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": "5.3"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 425,
+              "y": 485.00000000000114
+            },
+            "size": {
+              "width": 150,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "Patient views + \nmessaging"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f723d654-473f-4891-94bc-101a84470571"
+                },
+                {
+                  "group": "right",
+                  "id": "83731af8-e914-44ee-8490-3d151610732c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "8ff3f8cf-8b72-4f2e-a134-ed0470906f35"
+                },
+                {
+                  "group": "left",
+                  "id": "5d4c712f-e0b6-4a89-9838-2ba787020392"
+                }
+              ]
+            },
+            "id": "dcfede18-9c6d-4996-be0f-a28c97b835e8",
+            "zIndex": 13,
+            "data": {
+              "type": "tm.Process",
+              "name": "Patient views + \nmessaging",
+              "description": "/dashboard /appointments/<id> /messages/new\n\nCovered elsewhere: S on Patient actor / Auth flow; R on Patient actor. E: the IDOR is horizontal escalation, recorded as Information disclosure. XSS checked: Jinja autoescaping on, no |safe, not exploitable.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "4baafec9-c45a-412d-b00c-60ca977c6ea9",
+                  "title": "IDOR exposes any patient's appointment and clinical notes",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "/appointments/<id> queries WHERE a.id = ? with no ownership check. Any logged-in patient can step through sequential IDs and read every appointment's patient name, provider, reason and visit notes. Registration is open, so \"logged in\" is no real barrier.",
+                  "mitigation": "Add AND a.patient_id = ? (the session's patient) to the query and return 404 on no match. Centralize ownership checks in the data-access layer, add a test where patient A requests patient B's appointment, and consider non-sequential IDs as defense in depth.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": "6.5"
+                },
+                {
+                  "id": "6345ac83-b73d-4f6e-8c30-fd3b4d714126",
+                  "title": "No CSRF protection on sending messages",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "/messages/new takes a POST with no CSRF token, and the session cookie has no explicit SameSite setting. A logged-in patient who visits a malicious page can be made to send a message to their care team with attacker-chosen content (false symptoms, medication requests). Browsers that default to SameSite=Lax limit this, but not every browser does.",
+                  "mitigation": "Add CSRF tokens to every state-changing form (Flask-WTF CSRFProtect) and set SESSION_COOKIE_SAMESITE=\"Lax\" explicitly.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": "4.3"
+                },
+                {
+                  "id": "fb18a1c3-cdd8-4d45-adbd-24233e0e0fde",
+                  "title": "Message endpoint can be spammed",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Message subject and body have no length limit and no rate limit. One account can fill the database and bury care-team inboxes.\n",
+                  "mitigation": "Cap field lengths, set Flask's MAX_CONTENT_LENGTH, and rate-limit to a few messages per patient per hour.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": "4.3"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 1,
+                "repudiation": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 440,
+              "y": 702
+            },
+            "size": {
+              "width": 130,
+              "height": 160
+            },
+            "attrs": {
+              "text": {
+                "text": "public look up"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f723d654-473f-4891-94bc-101a84470571"
+                },
+                {
+                  "group": "right",
+                  "id": "83731af8-e914-44ee-8490-3d151610732c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "8ff3f8cf-8b72-4f2e-a134-ed0470906f35"
+                },
+                {
+                  "group": "left",
+                  "id": "5d4c712f-e0b6-4a89-9838-2ba787020392"
+                }
+              ]
+            },
+            "id": "9b4fb836-7131-407b-96da-2960dbb7551a",
+            "zIndex": 14,
+            "data": {
+              "type": "tm.Process",
+              "name": "public look up",
+              "description": "/appointments/search\n\nCovered elsewhere: S N/A (no auth by design; recorded as the design-flaw disclosure); R on Anonymous visitor. E: SQLi gives database-wide read, recorded as Tampering + Information disclosure.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "dd10f656-ad02-462c-80f8-55a503d2e734",
+                  "title": "SQL injection in appointment search",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "/appointments/search builds its SQL with an f-string: WHERE pt.last_name = '{last_name}'. An unauthenticated attacker controls the query and can use UNION SELECT to read any table: every patient's demographics, insurance IDs, password hashes, active reset tokens and clinical notes. Python's sqlite3 runs only one statement per call, which blocks stacked writes, so the impact is full read access rather than modification.\n",
+                  "mitigation": "Use a parameterized query (WHERE pt.last_name = ?, (last_name,)). Add a Semgrep rule in CI that blocks f-strings and %-formatting inside execute(), and run the app's DB connection with least privilege.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": "7.5"
+                },
+                {
+                  "id": "c83c3c58-40cc-48cf-85ff-dff769a5a092",
+                  "title": "Lookup by last name alone exposes PHI to anyone (design flaw)",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "The endpoint exists so visitors can confirm a visit without an account, but a last name isn't a secret. Anyone can enter a common surname and see full names, dates, providers, visit reasons and status for every matching patient. Parameterizing the query doesn't change this.",
+                  "mitigation": "Remove the public endpoint, or require proof of identity, e.g. last name + DOB + a confirmation code sent by SMS or email. Return only \"You have an appointment on <date>\" with no reason or provider. Rate-limit and log it.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": "7.5"
+                },
+                {
+                  "id": "6c51e7f1-7a15-47bf-98b8-0a3ad60c5194",
+                  "title": "Unthrottled lookup allows scraping and load",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "No rate limit or result cap. A script can go through a list of surnames to harvest the appointment list, and expensive injected queries can slow the database.",
+                  "mitigation": "Rate-limit per IP, cap the number of results, set a query timeout, and alert on high volume.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": "5.3"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 1,
+                "repudiation": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 770.9999999999923,
+              "y": 359.99999999999955
+            },
+            "size": {
+              "width": 250,
+              "height": 320
+            },
+            "attrs": {
+              "text": {
+                "text": "SQLite: xlh01.db (PHI)\n"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "537d0afc-4323-4ae4-80e4-a9588fb9fe5e"
+                },
+                {
+                  "group": "right",
+                  "id": "eb2c4fdb-0323-4feb-92c3-d3b78a7d4fc5"
+                },
+                {
+                  "group": "bottom",
+                  "id": "44d26ca3-6ca7-4dfc-972a-283670b63932"
+                },
+                {
+                  "group": "left",
+                  "id": "516d6700-79ec-45cd-8bae-bc9c7001c37e"
+                }
+              ]
+            },
+            "id": "71910c32-effe-4202-a631-e7b2acaecac9",
+            "zIndex": 15,
+            "data": {
+              "type": "tm.Store",
+              "name": "SQLite: xlh01.db (PHI)\n",
+              "description": "patients\nname, DOB, email, phone, insurance ID, password hash, reset token\n\nappointments\ndate, reason, status, clinical note\n\nmessages\nsubject, body\n\nR: no audit trail, recorded on Patient actor. Positive: passwords hashed with Werkzeug salted hashing; *.db files are git-ignored.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "id": "a0b9c10c-e1b7-4656-ace5-17614c9dca9d",
+                  "title": "PHI is stored unencrypted at rest",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "xlh01.db is a plain SQLite file on a Docker volume. Anyone who can read the host disk, the volume, a backup or a snapshot can copy every patient's demographics, insurance IDs and clinical notes with no further barrier. Under HIPAA, data that was properly encrypted when lost usually doesn't trigger breach notification, so this choice directly affects breach liability.",
+                  "mitigation": "Encrypt the volume or disk (LUKS, or EBS/managed-disk encryption) and the backups. Restrict file permissions to the app user. Consider field-level encryption for insurance_id and clinical_note, or SQLCipher.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 21,
+                  "score": "4.4"
+                },
+                {
+                  "id": "335d40e3-4922-48e6-ae1e-b9f00c205591",
+                  "title": "The app has full write access with no separation",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "SQLite has no database users or roles, and the container runs as root (the Dockerfile has no USER line). Any code execution in the app means unrestricted read, write and delete on every table. Nothing limits damage from a bug or a compromised dependency.",
+                  "mitigation": " Run the container as a non-root user with a read-only root filesystem and only the data volume writable. For production, move to PostgreSQL with separate roles: read-only for lookups, limited write for messages.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 22,
+                  "score": "5.0"
+                },
+                {
+                  "id": "7ec1c681-dde7-4537-82b1-6eb89c8608c6",
+                  "title": "No backups for the only copy of patient data",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "The database lives on a single volume, and nothing in the repo backs it up. Deleting the volume, ransomware or file corruption (SQLite is sensitive to crashes during writes) means permanent loss of PHI. HIPAA's contingency-plan standard requires a data backup plan.",
+                  "mitigation": "Schedule encrypted backups to separate storage, test restores, and enable SQLite WAL mode.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 23,
+                  "score": "4.4"
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "repudiation": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
+            }
+          }
+        ],
+        "description": "XLH-01 Level 1 DFD"
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 27
+  }
+}
